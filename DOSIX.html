@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMULIX SN – Formulation de béton</title>
+<style>
+:root{--bg:#f1eefb;--c:#fff;--t:#1e1b3a;--m:#5f5a85;--a:#5b21b6;--b:#d6cff0;--in:#f5f0ff;--inb:#8b5cf6;--ok:#15803d;--ko:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#14122a;--c:#1e1b3a;--t:#ece9fb;--m:#a9a3d0;--a:#c4b5fd;--b:#3a3566;--in:#2a2552;--inb:#8b5cf6;--ok:#4ade80;--ko:#f87171}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{background:linear-gradient(120deg,#312e81,#6d28d9 55%,#0891b2);color:#fff;padding:22px 20px}h1{margin:0;font-size:30px;letter-spacing:2px}h1 span{color:#5eead4}.cr{font-weight:600;color:#fff!important}header p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:1100px;margin:auto;padding:14px}section{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:16px;color:var(--a)}.h{color:var(--m);font-size:13px;margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}label{display:flex;flex-direction:column;font-size:12px;color:var(--m);gap:3px}
+input,select,textarea{font:inherit;padding:7px 8px;border:2px solid var(--inb);border-radius:7px;background:var(--in);color:var(--t);width:100%;box-shadow:0 1px 0 #8b5cf633}input:focus,select:focus,textarea:focus{outline:3px solid #5eead466;border-color:#0891b2;background:var(--c)}.in{border-left:6px solid #7c3aed;background:linear-gradient(180deg,#8b5cf61a,transparent 120px),var(--c)}.in h2::after{content:'✎ ZONE DE SAISIE';font-size:11px;background:#7c3aed;color:#fff;padding:3px 9px;border-radius:12px;margin-left:10px;vertical-align:middle}#out section{border-left:6px solid #0891b2}#out h2::after{content:'RÉSULTATS';font-size:11px;background:#0891b2;color:#fff;padding:3px 9px;border-radius:12px;margin-left:10px;vertical-align:middle}.ft{text-align:center;background:linear-gradient(120deg,#312e81,#6d28d9);color:#fff;border:0}.ft h2{color:#5eead4}.ft a{color:#5eead4}textarea{height:120px;font-size:12px;font-family:monospace}.pt{display:table;width:auto}.pt input{width:90px;padding:3px 5px}.pt td,.pt th{text-align:left}
+.k{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.k div{background:var(--bg);border-radius:8px;padding:8px}.k b{display:block;font-size:19px}.k span{font-size:11px;color:var(--m)}
+table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}td,th{border-bottom:1px solid var(--b);padding:5px 8px;text-align:right;white-space:nowrap}th{color:var(--m);font-weight:600}td:first-child,th:first-child{text-align:left}
+.ok{color:var(--ok)}.ko{color:var(--ko)}button{background:#6d28d9;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;margin-right:6px}
+svg{width:100%;height:auto;background:var(--bg);border-radius:8px}.n{font-size:12px;color:var(--m)}
+@media print{header,.np{display:none}body{background:#fff}section{break-inside:avoid}}
+</style></head><body>
+<header><h1>FORMULIX <span>SN</span></h1><p>Formulation de béton · Dreux-Gorisse, Bolomey, ACI 211.1 · simulateurs de résistance et d'affaissement · contrôles qualité · export</p><p class="cr">Créé par Mouhamed Ousseynou FAYE, Ing conception G.C</p></header>
+<main>
+<section class="np in"><h2>1. Données de base</h2><p class="h">Modifiez les valeurs : tous les résultats se recalculent automatiquement.</p><div class="g" id="f1"></div></section>
+<section class="np in"><h2>2. Granulats</h2><p class="h">Courbes granulométriques : remplissez le tableau de chaque granulat (tamis en mm, passant en %) ; deux lignes vides sont ajoutées, « + ligne » en ajoute d'autres. Mf du sable est calculé s'il est laissé vide.</p><div class="g" id="f2"></div></section>
+<section class="np"><h2>Guide de choix</h2><p class="h">Tableaux de référence pour choisir fc28, σc du ciment, qualité des granulats, consistance, mise en place, etc. Déroulez chaque tableau.</p><div id="gd"></div></section>
+<div id="out"></div>
+<section class="np"><button onclick="csv()">⬇ Exporter CSV (Excel)</button><button onclick="window.print()">🖨 Imprimer / PDF</button><p class="n">Les formules suivent le classeur Dreux-Gorisse fourni. Outil d'aide à la formulation : toute formule doit être validée par des gâchées d'essai en laboratoire.</p></section>
+<section class="ft"><h2>Créateur de l'application</h2><p><b>Mouhamed Ousseynou FAYE</b><br>Ing conception G.C<br>📞 00 221 77 673 53 13<br>✉ <a href="mailto:mouhamedfaye981@gmail.com">mouhamedfaye981@gmail.com</a></p><p style="font-size:12px;opacity:.8">FORMULIX SN © 2026 – outil d'aide à la formulation, à valider par des essais de laboratoire.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),L=Math.log,f=(x,n=1)=>isFinite(x)?(+x).toFixed(n):'–';
+const lerp=(x,X,Y,ex)=>{const n=X.length;if(!ex){if(x<=X[0])return Y[0];if(x>=X[n-1])return Y[n-1]}let i=1;while(i<n-1&&x>X[i])i++;return Y[i-1]+(Y[i]-Y[i-1])*(x-X[i-1])/(X[i]-X[i-1])};
+const EXPO={Aucune:null,XC1:[.65,260,20],XC2:[.6,280,25],XC3:[.55,280,30],XC4:[.5,300,30],XD1:[.55,300,30],XD2:[.55,300,30],XD3:[.45,320,35],XS1:[.5,300,30],XS2:[.45,320,35],XS3:[.45,340,35],XF1:[.55,300,30],XF2:[.55,300,25],XF3:[.5,320,30],XF4:[.45,340,30],XA1:[.55,300,30],XA2:[.5,320,30],XA3:[.45,360,35]};
+const CLS=[12,16,20,25,30,35,40,45,50],CUB=[15,20,25,30,37,45,50,55,60],CIM=['Personnalisée','CEM 32.5 N/R (≈ 44)','CEM 42.5 N/R (≈ 51)','CEM 52.5 N/R (≈ 60)'];
+const F1=[['meth','Méthode de formulation',['Dreux-Gorisse','Bolomey','ACI 211.1','Dreux + comparaison ACI']],['Ab','Bolomey : constante A (voir guide)',11],['cl','Classe de béton EN 206 (remplit fc28)',['Personnalisée',...CLS.map((c,i)=>`C${c}/${CUB[i]} (${c})`)]],['ci','Type de ciment (remplit σc)',CIM],['fc28','fc28 spécifiée (MPa)',32],['fcE','σc : résistance réelle du ciment (MPa)',51],['marge','Coef. de sécurité fc = coef × fc28',1.15],['A','Affaissement visé A (cm)',7],['D','Dmax (mm)',40],['Q','Qualité des granulats (G)',['Excellente','Bonne','Passable']],['Cmp','Mise en place',['Puissante','Normale','Faible','Piquetage']],['Cs','Forme du sable',['Concassé','Roulé']],['Cg','Forme des graviers',['Concassé','Roulé']],['C','Dosage en ciment C (kg/m³)',350],['rc','Masse volumique ciment (t/m³)',3.1],['Kp','Kp (pompage : 0 / +5 à +10)',0],['Pf','Dosage ≥ 400 avec fluidifiant / parement fin',['Non','Oui']],['vol','Volume de gâchée d\'essai (m³)',0.03],['mode','Répartition des granulats',['Auto (courbe OAB)','Manuelle']],['pc_s','% sable (manuel)',34],['pc_g1','% gravier 1 (manuel)',10],['pc_g2','% gravier 2 (manuel)',17],['pc_g3','% gravier 3 (manuel)',0],['ex','Classe d\'exposition (EN 206)',Object.keys(EXPO)],['dim','Plus petite dimension de l\'ouvrage (mm, option)',''],['esp','Espacement libre des aciers (mm, option)',''],['air','Adjuvant : réduction d\'eau (%) – suggestion de C',0],['sg','Âge/ciment : cinétique',['CEM 42.5N / 32.5R (s=0,25)','CEM 42.5R / 52.5 (s=0,20)','CEM 32.5N (s=0,38)']],['sC','Simulateur : C (kg/m³)',''],['sE','Simulateur : eau E (l/m³)','']];
+const SC=`3.15 100
+2.5 99.92
+2 99.73
+1.25 95.59
+1 85.98
+0.63 40.72
+0.5 32.35
+0.315 9.75
+0.2 4.18
+0.16 2.80
+0.08 1.54`,G1=`20 100
+16 98.79
+12.5 95.96
+10 76.61
+8 56.63
+6.3 45.25
+5 17.74
+4 11.4
+3.15 10.8
+2.5 7.82
+2 4.16
+1.25 3.36
+1 3.14
+0.63 0.5`,G2=`31.5 99.1
+25 90.51
+20 61.32
+16 35.33
+12.5 11.04
+10 1.97
+8 1.14
+6.3 0.42`,G3='';
+const FR=[['s','Sable',2.35,1.22,SC,0],['g1','Gravier 1',2.93,1.44,G1,0],['g2','Gravier 2',2.93,1.44,G2,0],['g3','Gravier 3',2.93,1.5,G3,0]];
+function fld(a){const[i,l,d]=a;return`<label>${l}${Array.isArray(d)?`<select id="${i}">${d.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="${i}" type="number" step="any" value="${d}">`}</label>`}
+$('f1').innerHTML=F1.map(fld).join('');
+$('f2').innerHTML=FR.map(([k,n,ps,da,c])=>`<div><b>${n}</b>${k!='s'?`<label><span>Utilisé</span><select id="${k}on"><option ${k=='g3'?'':'selected'}>Oui</option><option ${k=='g3'?'selected':''}>Non</option></select></label>`:''}<label>PS (t/m³)<input id="${k}ps" type="number" step="any" value="${ps}"></label><label>DA (t/m³)<input id="${k}da" type="number" step="any" value="${da}"></label><label>ω humidité (%)<input id="${k}w" type="number" step="any" value="0"></label><label>Absorption (%)<input id="${k}ab" type="number" step="any" value="0"></label>${k=='s'?'<label>Mf (vide = calculé)<input id="Mf" type="number" step="any" value="2.2"></label>':''}<div><span class="n">Tamis (mm) / Passant (%)</span><table class="pt" id="${k}t"></table><button onclick="addR('${k}')">+ ligne</button><button onclick="clr('${k}')">Vider</button><textarea id="${k}c" hidden>${c}</textarea></div></div>`).join('');
+document.querySelectorAll('input,select,textarea').forEach(e=>e.oninput=run);
+const ROW='<tr><td><input inputmode="decimal"></td><td><input inputmode="decimal"></td></tr>';
+function bindT(k){$(k+'t').querySelectorAll('input').forEach(i=>i.oninput=()=>syncT(k))}
+function drawT(k){const rows=$(k+'c').value.split(/\n/).map(l=>l.trim().split(/[\s,:;]+/)).filter(a=>a.length>1);
+$(k+'t').innerHTML='<tr><th>Tamis (mm)</th><th>Passant (%)</th></tr>'+rows.map(a=>`<tr><td><input inputmode="decimal" value="${a[0]}"></td><td><input inputmode="decimal" value="${a[1]}"></td></tr>`).join('')+ROW+ROW;bindT(k)}
+function syncT(k){$(k+'c').value=[...$(k+'t').rows].slice(1).map(r=>[...r.querySelectorAll('input')].map(i=>i.value.replace(',','.').trim())).filter(a=>a[0]!==''&&a[1]!=='').map(a=>a.join(' ')).join('\n');run()}
+function addR(k){$(k+'t').insertAdjacentHTML('beforeend',ROW);bindT(k)}
+function clr(k){$(k+'c').value='';drawT(k);run()}
+FR.forEach(x=>drawT(x[0]));
+$('cl').oninput=()=>{const m=$('cl').value.match(/\((\d+)\)/);if(m)$('fc28').value=m[1];run()};
+$('ci').oninput=()=>{const m=$('ci').value.match(/≈ (\d+)/);if(m)$('fcE').value=m[1];run()};
+const det=(t,h,r)=>`<details style="margin:6px 0"><summary><b>${t}</b></summary><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td style="white-space:normal;text-align:left">${x}</td>`).join('')}</tr>`).join('')}</table></details>`;
+const us=['Béton de propreté','Fondations non armées, remplissage','Béton armé en milieu sec, fondations','Bâtiment courant (poteaux, poutres, dalles)','Ouvrages exposés, dalles très sollicitées','Ouvrages d\'art, précontrainte légère','Haute résistance, précontrainte','Haute performance','Haute performance'];
+$('gd').innerHTML=[det('Choix de fc28 – classes de béton (EN 206)',['Classe','fck cylindre (MPa) → valeur à saisir','fck cube (MPa)','Emploi courant'],CLS.map((c,i)=>[`C${c}/${CUB[i]}`,c,CUB[i],us[i]])),
+det('Choix de σc – résistance réelle du ciment (MPa)',['Ciment','Résistance normalisée à 28 j','σc réelle typique (à saisir)','Remarque'],[['CEM 32.5 N/R','≥ 32,5','42 à 46','Maçonnerie, béton peu sollicité'],['CEM 42.5 N/R','≥ 42,5','48 à 55 (Excel : 51)','Béton armé courant – le plus utilisé'],['CEM 52.5 N/R','≥ 52,5','58 à 66','Précontrainte, décoffrage rapide, hautes résistances'],['Fiche usine','Moyenne réelle 28 j','Valeur certifiée','Si disponible, la préférer aux valeurs typiques']]),
+det('Choix de G – coefficient granulaire (qualité × Dmax)',['Qualité','Dmax ≤ 16','25 ≤ Dmax ≤ 40','Dmax = 63','Description'],[['Excellente','0,55','0,60','0,65','Propres, bien gradués, Los Angeles faible, concassés sains'],['Bonne','0,45','0,50','0,55','Granulats courants de carrière contrôlée'],['Passable','0,35','0,40','0,45','Peu propres, granulométrie irrégulière, qualité variable']]),
+det('Consistance – affaissement visé A',['Consistance','Affaissement (cm)','Classe EN 206','Emploi'],[['Ferme','0 – 4','S1','Préfabrication, routes, béton très vibré'],['Plastique','5 – 9','S2','Bâtiment courant, poteaux, dalles'],['Molle','≥ 10','S3 – S5','Pompage, voiles très ferraillés, pieux']]),
+det('Mise en place (vibration)',['Choix','Description','Effet'],[['Piquetage','Tige, sans vibration','K1 pris comme « Faible », γ le plus bas'],['Faible','Vibration légère','K1 élevé (plus de sable)'],['Normale','Aiguille vibrante standard','Cas courant de chantier'],['Puissante','Vibration forte / préfabrication','K1 réduit, γ plus élevé']]),
+det('Autres facteurs',['Paramètre','Valeurs usuelles','Conseil'],[['Coef. de sécurité fc = coef × fc28','1,15 (usuel)','Plus élevé si le contrôle de production est peu fiable'],['Dmax','≤ ⅕ de la plus petite dimension, ≤ ¾ de l\'espacement des aciers','Renseigner dimension/espacement pour contrôle auto'],['Module de finesse Mf','< 2,2 sable fin · 2,2–2,8 optimal · > 2,8 gros','Laisser vide pour calcul automatique'],['Forme','Roulé (alluvionnaire) / Concassé','Concassé : plus d\'eau et de sable'],['Kp','0 ; +5 à +10 si béton pompé','Ajoute du sable'],['Bolomey A','8–10 ferme/roulé · 10–12 plastique · 12–16 molle ou concassé','Indicatif'],['Humidité ω / absorption','Sable 2–6 % · gravier 0–2 % / abs. 0,5–3 %','Mesurer sur chantier']]),
+det('Classes d\'exposition (EN 206, indicatif)',['Classe','E/C max','C min (kg/m³)','fck min (MPa)','Milieu'],Object.entries(EXPO).filter(e=>e[1]).map(([k,v])=>[k,v[0],v[1],v[2],{C:'Carbonatation',D:'Chlorures (non marin)',S:'Eau de mer',F:'Gel/dégel',A:'Attaque chimique'}[k[1]]]))].join('');
+const curve=t=>{const a=t.split(/[\n;]+/).map(s=>s.trim().split(/[\s,:]+/).map(Number)).filter(r=>r.length>1&&r.every(isFinite)).sort((p,q)=>p[0]-q[0]);const X=a.map(r=>L(r[0])),Y=a.map(r=>r[1]);const fn=d=>!a.length||d>=a[a.length-1][0]?100:d<=a[0][0]?Y[0]*d/a[0][0]:lerp(L(d),X,Y);fn.s=a.map(r=>r[0]);return fn};
+const GT={Excellente:[.55,.6,.6,.65],Bonne:[.45,.5,.5,.55],Passable:[.35,.4,.4,.45]},GX=[16,25,40,63];
+const GAM={Plastique:{Piquetage:[.805,.815,.82,.82,.825],Faible:[.81,.82,.825,.825,.83],Normale:[.815,.825,.83,.83,.835],Puissante:[.82,.825,.835,.835,.84]},Ferme:{Piquetage:[.82,.82,.82,.82,.82],Faible:[.82,.825,.835,.835,.84],Normale:[.825,.83,.84,.84,.845],Puissante:[.83,.835,.845,.845,.85]},Molle:{Piquetage:[.795,.805,.81,.81,.815],Faible:[.8,.81,.815,.815,.82],Normale:[.805,.815,.82,.82,.825],Puissante:[.81,.82,.825,.825,.83]}},GD=[16,25,31.5,40,63];
+const K1T={'Faible-Concassé':[0,2,4,6,8,10],'Faible-Roulé':[-2,0,2,4,6,8],'Normale-Roulé':[-4,-2,0,2,4,6],'Normale-Concassé':[-2,0,2,4,6,8],'Puissante-Concassé':[-4,-2,0,2,4,6],'Puissante-Roulé':[-6,-4,-2,0,2,4]};
+const CORR=[[5,8,10,12.5,16,20,25,31.5,40,50,63,80],[15,9,7,5,4,2,0,-2,-4,-6,-8,-10]];
+const AD=[9.5,12.5,19,25,37.5,50,75,150],AW=[[207,199,190,179,166,154,130,113],[228,216,205,193,181,169,145,124],[243,228,216,202,190,178,160,136]],AS=[37.5,87.5,162.5],AA=[3,2.5,2,1.5,1,.5,.3,.2];
+const AV={9.5:[.5,.48,.46,.44],12.5:[.59,.57,.55,.53],19:[.66,.64,.62,.6],25:[.71,.69,.67,.65],37.5:[.75,.73,.71,.69],50:[.78,.76,.74,.72],75:[.82,.8,.78,.76],150:[.87,.85,.83,.81]};
+let R={};
+function run(){
+const g=i=>+$(i).value,s=i=>$(i).value,D=g('D'),fc28=g('fc28'),A=g('A'),C0=g('C'),rc=g('rc'),sr=s('Cs')=='Roulé',gr=s('Cg')=='Roulé';
+const cons=A<=4?'Ferme':A<=9?'Plastique':'Molle';
+const fr=FR.map(([k,n])=>({k,n,on:k=='s'||s(k+'on')=='Oui',ps:g(k+'ps'),da:g(k+'da'),w:g(k+'w'),ab:g(k+'ab'),c:curve(s(k+'c'))})).filter(x=>x.on);
+const sand=fr[0];let Mf=$('Mf').value!==''?g('Mf'):[.16,.315,.63,1.25,2.5,5].reduce((a,d)=>a+(100-sand.c(d))/100,0);
+const G=lerp(D,GX,GT[s('Q')]),fc=g('marge')*fc28,CE=fc/(G*g('fcE'))+.5,wd=AS.map((_,i)=>lerp(D,AD,AW[i])),Wa0=lerp(A*10,AS,wd,true),Wa=Math.max(Wa0-(sr&&gr?18:0),100),air=lerp(D,AD,AA),M=s('meth'),Bo=M=='Bolomey',AC=M=='ACI 211.1',fcr=fc28<21?fc28+7:fc28<=35?fc28+8.5:1.1*fc28+5,wc=lerp(fcr,[15,20,25,30,35,40,45],[.79,.69,.61,.54,.47,.42,.38]),C=Bo?Wa*CE:AC?Wa/wc:C0,E0=AC?Wa:C/CE,corr=Bo||AC?0:lerp(D,CORR[0],CORR[1]),E=E0*(1+corr/100);
+const ki=C>=400?(s('Pf')=='Oui'?0:1):C>=350?2:C>=300?3:C>=250?4:5,K1=K1T[(s('Cmp')=='Piquetage'?'Faible':s('Cmp'))+'-'+s('Cs')][ki],K2=6*Mf-15,K=K1+K2+g('Kp');
+const X=D<=25?D/2:(5+D)/2,Y=Math.min(100,50-Math.sqrt(D)+K);
+const oab=d=>d<=.08?0:d<=X?lerp(L(d),[L(.08),L(X)],[0,Y]):d>=D?100:lerp(L(d),[L(X),L(D)],[Y,100]);
+let gam=lerp(D,GD,GAM[cons][s('Cmp')]);gam+=sr&&gr?0:!sr&&!gr?-.03:-.01;
+const Vc=C/rc,Vg=Bo||AC?1000-Vc-Wa-10*air:1000*gam-Vc;
+const Ab=g('Ab'),bol=d=>Math.min(100,Ab+(100-Ab)*Math.sqrt(d/D)),ref=Bo?bol:oab;
+let S=[...new Set(fr.flatMap(x=>x.c.s).concat([D]))].filter(d=>d>=.08&&d<=D).sort((a,b)=>a-b);
+const P=fr.map(x=>S.map(d=>x.c(d))),Rf=S.map(ref),n=fr.length;let pc,best=1e18;
+if(s('mode')[0]=='A'){const st=n>3?2:1,cur=[];(function rec(i,rem){if(i==n-1){cur[i]=rem;let e=0;for(let j=0;j<S.length;j++){let m=0;for(let q=0;q<n;q++)m+=cur[q]*P[q][j]/100;e+=(m-Rf[j])**2}if(e<best){best=e;pc=cur.slice()}return}for(let v=0;v<=rem;v+=st){cur[i]=v;rec(i+1,rem-v)}})(0,100)}
+else{pc=fr.map(x=>g('pc_'+x.k));const t=pc.reduce((a,b)=>a+b,0)||1;pc=pc.map(v=>v*100/t)}
+const mix=d=>fr.reduce((a,x,i)=>a+pc[i]*x.c(d)/100,0),rms=Math.sqrt(S.reduce((a,d)=>a+(mix(d)-ref(d))**2,0)/S.length);
+const rows=fr.map((x,i)=>{const v=pc[i]*Vg/100,m=v*x.ps;return{n:x.n,pc:pc[i],v,ps:x.ps,m,da:x.da,va:m/x.da,sac:m/x.da/(C/50),h:m*(1+x.w/100),w:m*(x.w-x.ab)/100}});
+const Ew=E-rows.reduce((a,r)=>a+r.w,0),dens=C+E+rows.reduce((a,r)=>a+r.m,0),SG=pc[0];
+// ACI 211.1
+const Ca=Wa/wc;
+const dk=AD.reduce((p,q)=>Math.abs(q-D)<Math.abs(p-D)?q:p),vcg=lerp(Mf,[2.4,2.6,2.8,3],AV[dk]),g1=fr.find(x=>x.k!='s')||fr[0],Mgr=vcg*g1.da*1000,Vs=1000-Ca/rc-Wa-10*air-Mgr/g1.ps,Msa=Vs*sand.ps;
+// simulateurs
+const sC=$('sC').value!==''?g('sC'):C,sE=$('sE').value!==''?g('sE'):E,sCE=sC/sE,fcG=G*g('fcE')*(sCE-.5),Kg=gr?4.5:4.9,vv=Math.max(1000-(sC/rc+Vg+sE),10),fcF=Kg*g('fcE')*(sC/rc/(sC/rc+sE+vv))**2;
+const Wsl=sE+(sr&&gr?18:0),slump=Math.max(0,lerp(Wsl,wd,AS,true))/10;
+const sk=[.25,.2,.38][$('sg').selectedIndex],ages=[1,3,7,14,28,56,90],bt=t=>Math.exp(sk*(1-Math.sqrt(28/t)));
+const ck=[],ad=(l,ok,d)=>ck.push([l,ok,d]),ex=EXPO[s('ex')],ECe=E/C;
+if(ex){ad('E/C ≤ '+ex[0]+' ('+s('ex')+')',ECe<=ex[0],f(ECe,3));ad('C ≥ '+ex[1]+' kg/m³',C>=ex[1],f(C,0));ad('fc28 ≥ '+ex[2]+' MPa',fc28>=ex[2],f(fc28,0))}
+ad('Résistance prédite (Dreux/Bolomey) ≥ fc visée',fcG>=fc*.98,f(fcG)+' / '+f(fc)+' MPa');
+ad('Résistance Féret (contrôle croisé) ≥ fc28',fcF>=fc28,f(fcF)+' MPa');
+const tol=A<=4?1:A<=9?2:3;ad('Affaissement prédit = visé ± '+tol+' cm',Math.abs(slump-A)<=tol,f(slump)+' cm');
+ad('Mf sable entre 2,2 et 2,8',Mf>=2.2&&Mf<=2.8,f(Mf,2));ad('Sable entre 30 et 50 % des granulats',SG>=30&&SG<=50,f(SG,0)+' %');
+ad('Dosage en ciment 250 – 550 kg/m³',C>=250&&C<=550,f(C,0));ad('Masse volumique fraîche 2,20 – 2,55 t/m³',dens>=2200&&dens<=2550,f(dens/1000,3));
+ad('Écart à la courbe OAB (RMS) ≤ 6 %',rms<=6,f(rms));ad('Compacité γ entre 0,78 et 0,86',gam>=.78&&gam<=.86,f(gam,3));
+if(g('dim'))ad('Dmax ≤ dimension/5',D<=g('dim')/5,f(g('dim')/5,0)+' mm');if(g('esp'))ad('Dmax ≤ 0,75 × espacement des aciers',D<=.75*g('esp'),f(.75*g('esp'),0)+' mm');
+const Csug=Math.round(Wa*(1-g('air')/100)*CE/E0*E0/ (Wa) *0)||0, Cs2=Math.round(Wa*(1-g('air')/100)*CE/5)*5;
+R={rows,Ew,dens,E,E0,C,CE,fc,G,K,K1,K2,X,Y,gam,Vc,Vg,Mf,rms,Wa,Ca,wc,Msa,Mgr,fcr,fcG,fcF,slump,ages,bt,ck,Cs2,sC,sE,cons,corr};
+const ok=ck.filter(c=>c[1]===true).length,v=g('vol'),th=['Constituant','%','Vol. abs. (l)','PS','Masse sèche (kg/m³)','DA','Vol. apparent (l)','l / sac 50 kg','Masse humide (kg/m³)','Gâchée '+v+' m³ (kg)'];
+const body=[['Ciment','',f(Vc),f(rc,2),f(C,0),'','','',f(C,0),f(C*v,2)],...rows.map(r=>[r.n,f(r.pc,0),f(r.v),f(r.ps,2),f(r.m,0),f(r.da,2),f(r.va,0),f(r.sac,0),f(r.h,0),f(r.h*v,2)]),['Eau de gâchage','','',' ','',' ','','',f(Ew,0),f(Ew*v,2)],['Total','','','',f(dens,0),'','','',f(C+Ew+rows.reduce((a,r)=>a+r.h,0),0),'']];
+R.tbl=[th,...body];
+const pts=(fn,c,w,d)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="6 4"':''} points="${Array.from({length:90},(_,i)=>{const dd=.05*Math.pow(D*1.3/.05,i/89);return px(dd)+','+py(fn(dd))}).join(' ')}"/>`;
+const px=d=>50+(L(d)-L(.05))/(L(D*1.3)-L(.05))*570,py=p=>270-p*2.5;
+const ticks=[.1,.5,1,2.5,5,10,20,40,63].filter(t=>t<=D*1.3).map(t=>`<line x1="${px(t)}" x2="${px(t)}" y1="20" y2="270" stroke="#8884" /><text x="${px(t)}" y="286" font-size="10" text-anchor="middle" fill="currentColor">${t}</text>`).join('')+[0,25,50,75,100].map(p=>`<line x1="50" x2="620" y1="${py(p)}" y2="${py(p)}" stroke="#8884"/><text x="44" y="${py(p)+3}" font-size="10" text-anchor="end" fill="currentColor">${p}</text>`).join('');
+const cols=['#2563eb','#16a34a','#9333ea','#ca8a04'];
+const svg=`<svg viewBox="0 0 640 300">${ticks}${fr.map((x,i)=>pts(x.c,cols[i],1,0)).join('')}${pts(ref,'#dc2626',2,1)}${pts(mix,'currentColor',3,0)}<circle cx="${px(X)}" cy="${py(Y)}" r="4" fill="#dc2626"/><text x="${px(X)+6}" y="${py(Y)-6}" font-size="11" fill="#dc2626">A (${f(X,1)} ; ${f(Y,1)})</text></svg><p class="n">Tamis (mm, échelle log) / passant (%) — trait épais : mélange · pointillé rouge : courbe de référence (${Bo?'Bolomey':'OAB'}) · fins : granulats seuls.</p>`;
+const tab=t=>`<table><tr>${t[0].map(h=>`<th>${h}</th>`).join('')}</tr>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const kp=(a,b)=>`<div><b>${a}</b><span>${b}</span></div>`;
+$('out').innerHTML=`<section><h2>3. Résultats – ${M}</h2><div class="k">${kp(f(fc),'fc visée (MPa)')}${kp(f(G,2),'G (coef. granulaire)')}${kp(f(AC?C/E:CE,2),'C/E')}${kp(f(E,0)+' l','Eau corrigée (Dmax '+f(corr,0)+' %)')}${kp(f(ECe,3),'E/C')}${kp(f(gam,3),'Compacité γ ('+cons+')')}${kp(f(K,1),'K = K1+K2+Kp')}${kp(f(Mf,2),'Module de finesse')}${kp('A('+f(X,1)+' ; '+f(Y,1)+')','Point de brisure')}${kp(f(Vc,0)+' / '+f(Vg,0),'Vol. ciment / granulats (l)')}</div>${tab(R.tbl)}<p class="n">Eau de gâchage = E théorique − Σ masse sèche × (ω − absorption). Densité fraîche théorique : ${f(dens/1000,3)} t/m³. Répartition retenue (écart RMS ${f(rms)}).</p>${svg}</section>
+${M=='Dreux + comparaison ACI'||AC?`<section><h2>4. Comparaison – ACI 211.1 direct (volumes absolus)</h2><p class="h">Résistance moyenne requise f'cr = ${f(fcr)} MPa · E/C = ${f(wc,2)} · air piégé ${f(air,1)} %</p>${tab([['Constituant','Méthode choisie','ACI 211.1 direct'],['Ciment (kg/m³)',f(C,0),f(Ca,0)],['Eau (l/m³)',f(E,0),f(Wa,0)],['E/C',f(ECe,3),f(wc,2)],['Granulats gros (kg/m³)',f(rows.slice(1).reduce((a,r)=>a+r.m,0),0),f(Mgr,0)],['Sable (kg/m³)',f(rows[0].m,0),f(Msa,0)]])}<p class="n">Cet écart est normal : les deux méthodes reposent sur des hypothèses différentes. Suggestion de C pour l'affaissement visé (ACI, adjuvant pris en compte) : ≈ ${f(Cs2,0)} kg/m³ avec E/C Dreux.</p></section>`:''}
+<section><h2>5. Simulateurs</h2><p class="h">Saisissez C et E dans « Données de base » (champs Simulateur) pour tester une variante ; sinon les valeurs de la formule sont utilisées.</p><div class="k">${kp(f(sC,0)+' kg','C simulé')}${kp(f(sE,0)+' l','E simulée')}${kp(f(sCE,2),'C/E')}${kp(f(fcG)+' MPa','fc28 (Dreux/Bolomey)')}${kp(f(fcF)+' MPa','fc28 (Féret)')}${kp(f(slump)+' cm','Affaissement estimé (±2 cm)')}</div>${tab([['Âge (jours)',...ages],['fc (MPa)',...ages.map(t=>f(fcG*bt(t)))]])}<p class="n">Résistance : fc28 = G·σc·(C/E − 0,5) ; âge selon EN 1992-1-1 (βcc). Affaissement : interpolation inverse de la table de l'ACI 211.1 (non entraîneur d'air), corrigée pour granulats roulés.</p></section>
+<section><h2>6. Conditions de qualité</h2><p class="h">${ok} critères respectés sur ${ck.length}</p>${tab([['Critère','Résultat','Valeur'],...ck.map(c=>[c[0],c[1]?'<span class="ok">✔ conforme</span>':'<span class="ko">✘ à revoir</span>',c[2]])])}<p class="n">Exposition : valeurs indicatives EN 206 (annexe F) ; vérifier l'annexe nationale du pays du projet.</p></section>`}
+function csv(){const t=[['FORMULIX SN – Formulation de béton'],['Créateur','Mouhamed Ousseynou FAYE, Ing conception G.C, 00 221 77 673 53 13, mouhamedfaye981@gmail.com'],['fc28',$('fc28').value],['C/E',f(R.CE,3)],['E (l/m3)',f(R.E,1)],[],...R.tbl,[],['Critère','Conforme','Valeur'],...R.ck.map(c=>[c[0],c[1]?'OUI':'NON',c[2]])];const b=new Blob(['\ufeff'+t.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='formulix-sn.csv';a.click()}
+run();
+</script></body></html>
